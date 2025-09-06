@@ -1,0 +1,105 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday — Floating Green Hearts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #e8fdf0;
+      --bg2: #dff8e8;
+      --accent: rgba(24, 160, 80, 0.95);
+      --container-bg: rgba(18, 120, 60, 0.08);
+      --container-border: rgba(24, 200, 100, 0.9);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Great Vibes', cursive, serif;}
+    body{
+      background: linear-gradient(180deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:20px;
+      overflow:hidden;
+    }.hearts {
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.heart{
+  position:absolute;width:28px;height:28px;
+  transform:translate(-50%,-50%) scale(1);
+  background: radial-gradient(circle at 30% 35%, rgba(255,255,255,0.35), transparent 30%), linear-gradient(135deg,#4cd964,#0ea84b);
+  clip-path: path('M12 21s-8.5-5.35-8.5-10.5C3.5 6.36 6.86 3 10.5 3c1.76 0 3.34.8 4.5 2.05C16.16 3.8 17.74 3 19.5 3 23.14 3 26.5 6.36 26.5 10.5 26.5 15.65 18 21 18 21H12z');
+  opacity:0.9;filter:drop-shadow(0 6px 10px rgba(10,50,10,0.08));
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  0%{transform:translate(-50%,0) scale(0.9);opacity:0}
+  10%{opacity:0.9}
+  100%{transform:translate(-50%,-140vh) scale(1.05);opacity:0}
+}
+
+.card{
+  position:relative;z-index:10;max-width:800px;width:100%;padding:28px 24px;border-radius:22px;
+  background:var(--container-bg);
+  border:2px solid var(--container-border);
+  box-shadow:0 0 18px rgba(24,200,100,0.8), 0 0 36px rgba(24,200,100,0.6);
+  backdrop-filter: blur(8px);
+  color:#022;
+  text-align:center;
+}
+.title{font-weight:400;font-size:36px;margin:0 0 18px;color:var(--accent)}
+.subtitle{font-weight:400;margin:0 0 18px;color:#064022;font-size:24px}
+p{line-height:1.7;margin:0 0 18px;font-size:20px}
+.signature{margin-top:22px;font-weight:400;font-size:22px}
+
+@media (max-width:768px){
+  .card{padding:20px;border-radius:16px}
+  .title{font-size:28px}
+  .subtitle{font-size:20px}
+  p{font-size:18px}
+}
+@media (max-width:480px){
+  .title{font-size:24px}
+  .subtitle{font-size:18px}
+  p{font-size:16px}
+}
+
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>  <div class="card" role="article" aria-label="Monthsary letter">
+    <h1 class="title">Happy 5th Monthsary, Baby!</h1>
+    <h2 class="subtitle">Isang munting sulat mula sa puso</h2><p>Limang buwan na tayong magkasama, at sa bawat araw na lumilipas, mas lalo kong nararamdaman kung gaano kita kamahal. Hindi madali ang lahat, may ups and downs tayo, pero pinipili pa rin nating manatili sa isa’t isa—at ‘yun ang pinakaespesyal para sa akin.</p>
+
+<p>Salamat sa lahat ng oras, effort, at pagmamahal na ibinibigay mo. Ikaw ang dahilan kung bakit mas gumagaan ang mundo ko, at ikaw ang nagbibigay-kulay sa mga araw ko. Ang dami ko pang gustong maranasan at gawin kasama ka, at sobrang saya ko dahil sa bawat buwan na lumilipas, mas tumitibay tayo.</p>
+
+<p>Hiling ko na sana hanggang sa mga susunod pang buwan at taon, ikaw pa rin ang makasama ko. Pangako, patuloy kitang mamahalin, aalagaan, at ipagdarasal sa lahat ng oras.</p>
+
+<p>Happy Monthsary ulit, Baby! Sa ating dalawa, at sa mas mahaba pa nating paglalakbay. Mahal na mahal kita.</p>
+
+<p class="signature">— Lagi mong mahal,</p>
+
+  </div>  <script>
+    const container = document.getElementById('hearts');
+    const colors = ['#9ff4c8','#8fe9b8','#6be39a','#4cd964','#19b34b'];
+    const count = Math.max(20, Math.floor(window.innerWidth / 28));
+
+    function rand(min,max){return Math.random()*(max-min)+min}
+
+    for(let i=0;i<count;i++){
+      const el = document.createElement('div');
+      el.className = 'heart';
+      const left = rand(-5,105);
+      const size = rand(18,52);
+      el.style.left = left + '%';
+      el.style.bottom = (rand(-10,10)) + 'vh';
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.opacity = rand(0.5,0.95);
+      el.style.transform = `translate(-50%,0) rotate(${rand(-20,20)}deg) scale(${rand(0.8,1.15)})`;
+      el.style.animationDuration = rand(10,24) + 's';
+      el.style.background = `radial-gradient(circle at 30% 35%, rgba(255,255,255,0.32), transparent 30%), linear-gradient(135deg, ${colors[Math.floor(rand(0,colors.length))]}, ${colors[Math.floor(rand(0,colors.length))]})`;
+      container.appendChild(el);
+    }
+  </script></body>
+</html>
